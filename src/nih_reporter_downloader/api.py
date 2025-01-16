@@ -63,7 +63,10 @@ PROJECTS_SUBSET = [
 
 @dataclass
 class ReporterPack:
-    """A dataclass holding all NIH RePORTER dataframes, produced by :func:`get_nih_reporter_data`."""
+    """A dataclass holding all NIH RePORTER dataframes.
+
+    An instance of this object is produced by :func:`get_nih_reporter_data`.
+    """
 
     #: A dataframe holding the results of :func:`get_projects_df`
     projects: pd.DataFrame

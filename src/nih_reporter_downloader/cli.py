@@ -8,10 +8,21 @@ __all__ = [
 
 
 @click.command()
-@click.option("--no-progress", is_flag=True, help='If given, turns off progress bars')
-@click.option("--threading/--no-threading", is_flag=True, default=False, help="Turns on threading to speed up downloading, but may cause issues with data integrity")
+@click.option("--no-progress", is_flag=True, help="If given, turns off progress bars")
+@click.option(
+    "--threading/--no-threading",
+    is_flag=True,
+    default=False,
+    help="Turns on threading to speed up downloading, but may cause issues with data integrity",
+)
 @click.option("--force", is_flag=True, help="Should the non-incremental files be re-download?")
-@click.option("--sample-rows", type=int, default=5, help="The number of sample rows to show", show_default=True)
+@click.option(
+    "--sample-rows",
+    type=int,
+    default=5,
+    help="The number of sample rows to show",
+    show_default=True,
+)
 def main(no_progress: bool, threading: bool, force: bool, sample_rows: int) -> None:
     """Download all of NIH RePORTER and show sample data."""
     import pandas
