@@ -1,0 +1,4 @@
+# see https://docs.codecov.com/v4.6/docs/codecov-yaml
+ignore:
+  - "src/nih_reporter_downloader/__main__.py"
+  - "src/nih_reporter_downloader/cli.py"
