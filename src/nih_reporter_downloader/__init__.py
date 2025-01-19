@@ -1,6 +1,8 @@
 """Automatically download data from NIH RePORTER."""
 
 from .api import (
+    ReporterPack,
+    get_abstracts_df,
     get_clinical_studies_df,
     get_nih_reporter_data,
     get_patents_df,
@@ -9,6 +11,8 @@ from .api import (
 )
 
 __all__ = [
+    "ReporterPack",
+    "get_abstracts_df",
     "get_clinical_studies_df",
     "get_nih_reporter_data",
     "get_patents_df",
