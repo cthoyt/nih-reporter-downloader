@@ -1,9 +1,9 @@
 [build-system]
-requires = ["uv_build>=0.6.6,<1.0"]
+requires = ["uv_build>=0.12.17,<1.0"]
 build-backend = "uv_build"
 
 [project]
-name = "nih_reporter_downloader"
+name = "nih-reporter-downloader"
 version = "0.0.2-dev"
 description = "Automatically download data from NIH RePORTER"
 readme = "README.md"
@@ -32,21 +32,20 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3 :: Only",
     "Typing :: Typed",
-    # TODO add your topics from the Trove controlled vocabulary (see https://pypi.org/classifiers)
 ]
 keywords = [
     "snekpack", # please keep this keyword to credit the cookiecutter-snekpack template
     "cookiecutter",
-    # TODO add your own free-text keywords
+    "NIH RePORTER",
+    "projects",
 ]
 
 # License Information.
 # See PEP-639 at https://peps.python.org/pep-0639/#add-license-files-key
-license-files = [
-    "LICENSE",
-]
+license = "MIT"
+license-files = ["LICENSE"]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "pandas",
     "tqdm",
@@ -54,17 +53,47 @@ dependencies = [
     "tabulate",
 ]
 
-[project.optional-dependencies]
+# see https://peps.python.org/pep-0735/ and https://docs.astral.sh/uv/concepts/dependencies/#dependency-groups
+[dependency-groups]
 tests = [
     "pytest",
     "coverage[toml]",
 ]
 docs = [
-    "sphinx>=8",
+    "sphinx>=9",
     "sphinx-rtd-theme>=3.0",
     "sphinx-click",
-    "sphinx_automodapi",
+    "sphinx-automodapi",
 ]
+lint = [
+    "ruff",
+]
+typing = [
+    { include-group = "tests" },
+    "mypy",
+    "pydantic",
+    # You will probably have to add additional type stubs here
+]
+docs-lint = [
+    { include-group = "docs" },
+    "doc8",
+]
+format-docs = [
+    { include-group = "docs" },
+    "docstrfmt",
+]
+doctests = [
+    "xdoctest",
+    "pygments",
+]
+pyroma = [
+    "uv-build",
+    "pyroma",
+    "pygments",
+]
+
+# see https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#dependencies-optional-dependencies
+[project.optional-dependencies]
 
 # See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#urls
 # and also https://packaging.python.org/en/latest/specifications/well-known-project-urls/
@@ -184,6 +213,10 @@ known-first-party = [
 [tool.ruff.format]
 # see https://docs.astral.sh/ruff/settings/#format_docstring-code-format
 docstring-code-format = true
+
+[tool.codespell]
+# Ref: https://github.com/codespell-project/codespell#using-a-config-file
+skip = '.git,.gitignore,.gitattributes,*.svg,docs/build'
 
 [tool.bumpversion]
 current_version = "0.0.2-dev"

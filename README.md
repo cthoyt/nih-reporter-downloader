@@ -26,10 +26,10 @@
     <a href="https://github.com/astral-sh/ruff">
         <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff" style="max-width:100%;"></a>
     <a href="https://github.com/cthoyt/nih-reporter-downloader/blob/main/.github/CODE_OF_CONDUCT.md">
-        <img src="https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg" alt="Contributor Covenant"/></a>
+        <img src="https://img.shields.io/badge/Contributor%20Covenant-3.0-4baaaa.svg" alt="Contributor Covenant"/></a>
     <!-- uncomment if you archive on zenodo
-    <a href="https://zenodo.org/badge/latestdoi/XXXXXX">
-        <img src="https://zenodo.org/badge/XXXXXX.svg" alt="DOI"></a>
+    <a href="https://doi.org/10.5281/zenodo.XXXXXX">
+        <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXX.svg" alt="DOI"></a>
     -->
 </p>
 
@@ -45,48 +45,45 @@ projects_df = get_projects_df()
 
 ### Command Line Interface
 
-The `nih_reporter_downloader` command line tool can be used to download and
-summarize the data from NIH RePORTER.
+The `nih-reporter-downloader` command line tool is automatically installed. It
+can be used from the console with the `--help` flag to show all subcommands:
 
 ```console
-$ nih_reporter_downloader
+$ nih-reporter-downloader --help
 ```
 
 ## 🚀 Installation
 
 The most recent release can be installed from
-[PyPI](https://pypi.org/project/nih_reporter_downloader/) with uv:
+[PyPI](https://pypi.org/project/nih-reporter-downloader/) with uv:
 
 ```console
-$ uv pip install nih_reporter_downloader
+$ uv pip install nih-reporter-downloader
 ```
 
 or with pip:
 
 ```console
-$ python3 -m pip install nih_reporter_downloader
+$ python3 -m pip install nih-reporter-downloader
 ```
 
 The most recent code and data can be installed directly from GitHub with uv:
 
 ```console
-$ uv --preview pip install git+https://github.com/cthoyt/nih-reporter-downloader.git
+$ uv pip install git+https://github.com/cthoyt/nih-reporter-downloader.git
 ```
 
 or with pip:
 
 ```console
-$ UV_PREVIEW=1 python3 -m pip install git+https://github.com/cthoyt/nih-reporter-downloader.git
+$ python3 -m pip install git+https://github.com/cthoyt/nih-reporter-downloader.git
 ```
-
-Note that this requires setting `UV_PREVIEW` mode enabled until the uv build
-backend becomes a stable feature.
 
 ## 👐 Contributing
 
 Contributions, whether filing an issue, making a pull request, or forking, are
 appreciated. See
-[CONTRIBUTING.md](https://github.com/cthoyt/nih-reporter-downloader/blob/master/.github/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/cthoyt/nih-reporter-downloader/blob/main/.github/CONTRIBUTING.md)
 for more information on getting involved.
 
 ## 👋 Attribution
@@ -144,40 +141,23 @@ To install in development mode, use the following:
 ```console
 $ git clone git+https://github.com/cthoyt/nih-reporter-downloader.git
 $ cd nih-reporter-downloader
-$ uv --preview pip install -e .
+$ uv pip install -e .
 ```
 
 Alternatively, install using pip:
 
 ```console
-$ UV_PREVIEW=1 python3 -m pip install -e .
+$ python3 -m pip install -e .
 ```
-
-Note that this requires setting `UV_PREVIEW` mode enabled until the uv build
-backend becomes a stable feature.
-
-### Updating Package Boilerplate
-
-This project uses `cruft` to keep boilerplate (i.e., configuration, contribution
-guidelines, documentation configuration) up-to-date with the upstream
-cookiecutter package. Install cruft with either `uv tool install cruft` or
-`python3 -m pip install cruft` then run:
-
-```console
-$ cruft update
-```
-
-More info on Cruft's update command is available
-[here](https://github.com/cruft/cruft?tab=readme-ov-file#updating-a-project).
 
 ### 🥼 Testing
 
-After cloning the repository and installing `tox` with
-`uv tool install tox --with tox-uv` or `python3 -m pip install tox tox-uv`, the
-unit tests in the `tests/` folder can be run reproducibly with:
+After cloning the repository and installing `just` with
+`uv tool install rust-just` or `python3 -m pip install rust-just`, the unit
+tests in the `tests/` folder can be run reproducibly with:
 
 ```console
-$ tox -e py
+$ just test
 ```
 
 Additionally, these tests are automatically re-run with each commit in a
@@ -281,20 +261,22 @@ $ keyring set https://test.pypi.org/legacy/ __token__
 
 Note that this deprecates previous workflows using `.pypirc`.
 
+### 📦 Making a Release
+
 #### Uploading to PyPI
 
-After installing the package in development mode and installing `tox` with
-`uv tool install tox --with tox-uv` or `python3 -m pip install tox tox-uv`, run
-the following from the console:
+After installing the package in development mode and installing `just` with
+`uv tool install rust-just` or `python3 -m pip install rust-just`, run the
+following from the console:
 
 ```console
-$ tox -e finish
+$ just finish
 ```
 
 This script does the following:
 
 1. Uses [bump-my-version](https://github.com/callowayproject/bump-my-version) to
-   switch the version number in the `pyproject.toml`, `CITATION.cff`,
+   switch the version number in the `pyproject.toml`,
    `src/nih_reporter_downloader/version.py`, and
    [`docs/source/conf.py`](docs/source/conf.py) to not have the `-dev` suffix
 2. Packages the code in both a tar archive and a wheel using
@@ -304,7 +286,7 @@ This script does the following:
 4. Push to GitHub. You'll need to make a release going with the commit where the
    version was bumped.
 5. Bump the version to the next patch. If you made big changes and want to bump
-   the version by minor, you can use `tox -e bumpversion -- minor` after.
+   the version by minor, you can use `just bumpversion -- minor` after.
 
 #### Releasing on GitHub
 
