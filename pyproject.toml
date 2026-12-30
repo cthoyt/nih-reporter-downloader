@@ -51,6 +51,7 @@ dependencies = [
     "tqdm",
     "pystow",
     "tabulate",
+    "click",
 ]
 
 # see https://peps.python.org/pep-0735/ and https://docs.astral.sh/uv/concepts/dependencies/#dependency-groups
@@ -72,7 +73,6 @@ typing = [
     { include-group = "tests" },
     "mypy",
     "pydantic",
-    # You will probably have to add additional type stubs here
 ]
 docs-lint = [
     { include-group = "docs" },
